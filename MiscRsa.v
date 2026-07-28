@@ -15,6 +15,9 @@
 
 
 Require Import Arith.
+(* Restores the [Arith] lemma names this development uses, which have since
+   been removed from the standard library. *)
+Require Export ArithCompat.
 Require Export Euclid.
 Require Import ZArith.
 (***********************************************************************

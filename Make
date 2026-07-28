@@ -1,5 +1,6 @@
 -R . RSA
 
+ArithCompat.v
 Binomials.v
 Divides.v
 Fermat.v

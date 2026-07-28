@@ -129,7 +129,10 @@ intros n H' p H'0.
 apply (cong_trans p) with (b := power n p + 1).
 replace (S n) with (n + 1); auto with arith.
 apply Fermat1; auto.
-rewrite plus_comm; simpl in |- *; auto.
+(* [rewrite plus_comm; simpl] used to be needed here for a side condition of
+   [Fermat1] that is now discharged by the [auto] above.  Applied to the goal
+   below it turns [power n p + 1] into [S (power n p)], which [cong_plus] no
+   longer unifies with [?a + ?c]. *)
 replace (S n) with (n + 1).
 apply cong_plus; auto.
 apply cong_ref.
